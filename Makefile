@@ -1,28 +1,28 @@
 SRCDIR  := src
-OBJDIR  := build
+BLDDIR  := build
+OBJDIR  := $(BLDDIR)/objects
+DBGDIR	:= $(BLDDIR)/debug
+INCLUDE := -I$(SRCDIR)/include
 SOURCES := $(wildcard $(SRCDIR)/*.c)
 OBJECTS := $(SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
+DBGOBJS := $(SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
 TARGET  := aec
 DEBUG	:= aec_dbg
 
 $(info SOURCES=$(SOURCES))
 $(info OBJECTS=$(OBJECTS))
-
-.PHONY: all run clean gdb gf2 leak sanitize $(TARGET) $(DEBUG)
+$(info DBGOBJS=$(DBGOBJS))
 
 all: run
 
-run: $(TARGET)
-	./$<
-
 clean:
-	rm -rf $(TARGET) $(DEBUG) $(OBJDIR)
+	rm -rf $(BLDDIR) $(DEBUG) $(TARGET)
 
 gdb: $(DEBUG)
-	gdb ./$<
+	$@ ./$<
 
 gf2: $(DEBUG)
-	gf2 ./$<
+	$@ ./$<
 
 leak: $(DEBUG)
 	valgrind ./$<
@@ -30,14 +30,23 @@ leak: $(DEBUG)
 sanitize: $(SOURCES)
 	clang -Wall -Wextra -ggdb -fsanitize=address $^ -o $(DEBUG)
 
+run: $(TARGET)
+	./$<
+
+$(DEBUG): $(DBGOBJS)
+	cc -Wall -Wextra -ggdb $^ -o $@
+
+$(DBGDIR)/%.o: $(SRCDIR)/%.c | $(DBGDIR)
+	cc -Wall -Wextra -ggdb -c $(INCLUDE) $< -o $@
+
+$(DBGDIR):
+	mkdir -p $@
+
 $(TARGET): $(OBJECTS)
 	cc -Wall -Wextra $^ -o $@
 
-$(DEBUG): $(OBJECTS)
-	cc -Wall -Wextra -ggdb $^ -o $@
-
 $(OBJDIR)/%.o: $(SRCDIR)/%.c | $(OBJDIR)
-	cc -Wall -Wextra -ggdb -c $< -o $@
+	cc -Wall -Wextra -c $(INCLUDE) $< -o $@
 
 $(OBJDIR):
 	mkdir -p $@
