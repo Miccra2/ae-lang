@@ -63,6 +63,8 @@ Token lexer_get_token(Lexer *lexer) {
     else if (lexer_is_string(lexer, ";")) token = TOKEN_SEMI_COLON;
     else if (lexer_is_string(lexer, "(")) token = TOKEN_OPENED_PARENTHESE;
     else if (lexer_is_string(lexer, ")")) token = TOKEN_CLOSED_PARENTHESE;
+    else if (lexer_is_string(lexer, "{")) token = TOKEN_OPENED_BRACE;
+    else if (lexer_is_string(lexer, "}")) token = TOKEN_CLOSED_BRACE;
     else if (lexer_try_chars(lexer, LEX_DIGIT)) {
         while (!lexer_ends(lexer, 0) && lexer_try_chars(lexer, LEX_DIGIT))
             lexer->position.end++;

@@ -1,3 +1,9 @@
-putc(72);
-putc(73);
-putc(10);
+{
+    a = 2 + 3 * 7;
+    b = 4 * 2 - 6;
+    putc(72);
+    putc(73);
+    putc(10);
+    puti(5 - 1);
+    println(test, 1, 2, 3);
+}

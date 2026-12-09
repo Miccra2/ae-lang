@@ -3,19 +3,36 @@
 
 #include <stddef.h>
 
-#define TOKENS(X)               \
-    X(EOF,               "")    \
-    X(IDENTIFIER,        "")    \
-    X(INTEGER,           "")    \
-    X(EQUALS,            "=")   \
-    X(PLUS,              "+")   \
-    X(MINUS,             "-")   \
-    X(ASTERISK,          "*")   \
-    X(SLASH,             "/")   \
-    X(COMMA,             ",")   \
-    X(SEMI_COLON,        ";")   \
-    X(OPENED_PARENTHESE, "(")   \
-    X(CLOSED_PARENTHESE, ")")
+#define SINGLE_CHARACTER_TOKENS(X)  \
+    X(EQUALS,            "=")       \
+    X(PLUS,              "+")       \
+    X(MINUS,             "-")       \
+    X(ASTERISK,          "*")       \
+    X(SLASH,             "/")       \
+    X(COMMA,             ",")       \
+    X(SEMI_COLON,        ";")       \
+    X(OPENED_PARENTHESE, "(")       \
+    X(CLOSED_PARENTHESE, ")")       \
+    X(OPENED_BRACE,      "{")       \
+    X(CLOSED_BRACE,      "}")
+
+#define DOUBLE_CHARACTER_TOKENS(X)
+
+#define TRIPPLE_CHARACTER_TOKENS(X)
+
+#define CHARACTER_TOKENS(X)         \
+    TRIPPLE_CHARACTER_TOKENS(X)     \
+    DOUBLE_CHARACTER_TOKENS(X)      \
+    SINGLE_CHARACTER_TOKENS(X)
+
+#define KEYWORD_TOKENS(X)
+
+#define TOKENS(X)                   \
+    X(EOF,               "")        \
+    X(IDENTIFIER,        "")        \
+    X(INTEGER,           "")        \
+    CHARACTER_TOKENS(X)             \
+    KEYWORD_TOKENS(X)
 
 typedef enum {
 #define TOKEN(name, ...) TOKEN_##name,

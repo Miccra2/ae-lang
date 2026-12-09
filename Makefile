@@ -5,13 +5,15 @@ DBGDIR	:= $(BLDDIR)/debug
 INCLUDE := -I$(SRCDIR)/include
 SOURCES := $(wildcard $(SRCDIR)/*.c)
 OBJECTS := $(SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
-DBGOBJS := $(SOURCES:$(SRCDIR)/%.c=$(OBJDIR)/%.o)
+DBGOBJS := $(SOURCES:$(SRCDIR)/%.c=$(DBGDIR)/%.o)
 TARGET  := aec
 DEBUG	:= aec_dbg
 
 $(info SOURCES=$(SOURCES))
 $(info OBJECTS=$(OBJECTS))
 $(info DBGOBJS=$(DBGOBJS))
+
+.PHONY: all clean gdb gf2 leak sanitize run
 
 all: run
 
